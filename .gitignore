@@ -13,3 +13,6 @@ results/sampling_heisenberg.npz
 results/*_partial.npz
 results/heisenberg_*.npz
 results/heis_*.log
+results/revision/*.pkl
+results/revision/logs/
+results/revision/*.out
