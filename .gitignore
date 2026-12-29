@@ -16,3 +16,8 @@ results/heis_*.log
 results/revision/*.pkl
 results/revision/logs/
 results/revision/*.out
+results/large/**/*_readout.npz
+results/large/trunc/
+results/large/**/whole.npz
+results/large/**/store/
+vnqpe_store/

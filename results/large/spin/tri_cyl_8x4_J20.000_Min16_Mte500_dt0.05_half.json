@@ -1,0 +1,21 @@
+{
+ "E_in": -67.7463809103104,
+ "E_2site": -67.7557645304521,
+ "dE": 0.13724771367678557,
+ "overlap_gs": 0.9822859307704617,
+ "system": "tri_cyl_8x4_J20.000",
+ "m_in": 16,
+ "mte": 500,
+ "dtau": 0.05,
+ "T": 10.0,
+ "E_ref": -67.88362862398719,
+ "E_extrap": -67.883629987326,
+ "E_exact": null,
+ "E_shift": -67.7463809103104,
+ "half_time": true,
+ "realified_overlap": 0.9999999999999996,
+ "realified_imag_residual": 0.0,
+ "steps_done": 100,
+ "seconds_te": 5235.04601764679,
+ "norm_last": 0.9948330083053833
+}

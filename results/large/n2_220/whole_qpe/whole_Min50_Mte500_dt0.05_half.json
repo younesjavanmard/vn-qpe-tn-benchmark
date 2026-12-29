@@ -1,0 +1,20 @@
+{
+ "E_in": -108.89743894775742,
+ "dw": 0.0025654107403577948,
+ "seconds": 33.671895265579224,
+ "bond_sz": 103,
+ "m_in": 50,
+ "mte": 500,
+ "dtau": 0.05,
+ "T": 30.0,
+ "E_ref": -108.96788803430063,
+ "E_shift": -108.89743894775742,
+ "overlap_gs": NaN,
+ "qubits": 52,
+ "half_time": true,
+ "realified_overlap": 0.999960319085527,
+ "realified_imag_residual": 0.0,
+ "steps_done": 300,
+ "seconds_te": 30462.017103910446,
+ "norm_last": 0.9025543891944957
+}

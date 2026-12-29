@@ -1,0 +1,12 @@
+{
+ "mol": "pyridine",
+ "r": null,
+ "spin": 0,
+ "basis": "cc-pvdz",
+ "E_rhf": -246.7118100807165,
+ "E_det_active": -246.71181008071758,
+ "ne": 22,
+ "no": 22,
+ "ncore": 10,
+ "qubits": 44
+}

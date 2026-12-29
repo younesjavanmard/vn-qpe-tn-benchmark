@@ -75,6 +75,43 @@ figures/                            figures produced by make_figures.py
 Each `Ps_*.npy` array has shape `(n_steps, 2**r)` with `r = 4`: row `n` is the pointer
 distribution at time `t = (n+1) * 0.05`.
 
+## Larger systems (Sec. V of the revised version)
+Section and figure numbers above refer to the arXiv version. The calculations added in the revision are in
+`scripts/revision`, `results/revision` (autocorrelation route, Trotterized circuit, exact references, hydrogen-chain
+scan) and in `scripts/large`, `results/large` (systems beyond state-vector size, 32 to 64 qubits):
+```
+scripts/large/
+  hchain_ct.py         H16, H24, H32 (32-64 qubits): DMRG inputs and autocorrelation function C(tau) with block2
+  spin_ct.py           J1-J2 Heisenberg model on 8x4, 12x4 and 16x4 triangular cylinders: inputs and C(tau)
+  build_integrals.py   active-space integrals of stretched N2 (10e,26o; 52 qubits) and pyridine (22e,22o; 44 qubits)
+  whole_ref.py         reference energies of N2 and pyridine: DMRG at large bond dimension, CCSD, CCSD(T)
+  whole_qpe.py         DMRG inputs of N2 and pyridine and C(tau): TD-DMRG (RK4) or two-site TDVP (--te tdvp)
+  ct_half.py           half-time evolution, C(ta + tb) = <psi(ta)*|psi(tb)>, used by the three C(tau) scripts
+  coupled_b2.py        coupled system-pointer simulation of H16 with a 4-qubit pointer (36 qubits)
+  heis_exact_and_ct.py 4x3 Heisenberg model: exact pointer distribution, C(tau) route and coupled TDVP
+  analyze_ct.py        pointer distribution, energies and system-pointer entanglement from a stored C(tau)
+  fig_*.py, stack_figs.py, paperstyle.py   figures
+  make_all.sh          pointer readout of the stored C(tau) and all figures -> figures/large
+results/large/         C(tau) (*_half.npz), run parameters (*_half.json), energies (*_analysis.json), references
+data/Ps_BH3_sto3g.npy  TDVP pointer distribution of BH3, STO-3G (600 steps)
+```
+In each `*_half.npz`, `taus` is the time grid, `C_shift` the autocorrelation function and `E_shift` the energy shift:
+C(tau) = exp(-i E_shift tau) C_shift(tau).
+
+The figures need only the stored data:
+```bash
+cd scripts/large
+bash make_all.sh 4          # 4 parallel processes
+```
+New evolutions need block2 (`pip install block2`) and PySCF, for example
+```bash
+python build_integrals.py ../../results/large/n2_220 --mol n2 --r 2.2
+python whole_ref.py ../../results/large/n2_220 --ms 500,1000,2000 --threads 48
+python whole_qpe.py prep   ../../results/large/n2_220 --mins 50,100,200 --threads 48
+python whole_qpe.py evolve ../../results/large/n2_220 --min 50 --mte 500 --T 30 --dtau 0.05 --threads 48
+```
+The evolutions of the larger systems take hours to days on one node.
+
 ## Install
 ```bash
 conda env create -f environment.yml
